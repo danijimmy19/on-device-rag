@@ -155,6 +155,7 @@ The app returns:
 
 
 ### 📁 Folder Structure
+```text
 rag-workspace/
 ├─ backend/
 │  ├─ app/
@@ -172,6 +173,7 @@ rag-workspace/
 ├─ user_docs/         # <-- Your folders go here
 ├─ docker-compose.yml
 └─ README.md
+```
 
 💾 Persistence
 Everything persists between restarts:
@@ -179,6 +181,7 @@ Everything persists between restarts:
 - Each project’s vector collection (stored in Chroma volume)
 - Cached embeddings
 - Cached Ollama models (ollama-data volume)
+
 
 Run anytime:
 ```bash
