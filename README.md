@@ -63,6 +63,7 @@ docker compose up
 
 
 ### Architecture
+```text
 +---------------------------+
 |         Frontend          |
 | React + Tailwind + Motion |
@@ -89,6 +90,7 @@ docker compose up
 |         Chroma DB         |
 |   Persistent per-project  |
 +---------------------------+
+```
 
 ### Installation
 1. Clone the repostiroy
