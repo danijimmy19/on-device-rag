@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+chromadb
+requests
+sentence-transformers
+torch
+pypdf
+python-docx
+python-multipart

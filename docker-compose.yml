@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+  backend:
+    build: ./backend
+    container_name: rag-backend
+    restart: unless-stopped
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - CHROMA_DIR=/data/chroma
+      - DATA_ROOT=/data/docs
+    volumes:
+      - backend-data:/data
+      - ./user_docs:/data/docs:ro
+    depends_on:
+      - ollama
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: rag-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  ollama-data:
+  backend-data:
